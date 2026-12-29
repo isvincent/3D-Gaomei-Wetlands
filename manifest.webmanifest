@@ -1,0 +1,25 @@
+{
+  "name": "高美濕地 3D 導覽",
+  "short_name": "高美濕地",
+  "description": "台中高美濕地 3D 語音導覽：木棧道、燈塔、風車、生態、交通與入園規範。",
+  "lang": "zh-Hant-TW",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#12343b",
+  "theme_color": "#12343b",
+  "categories": ["travel", "education", "navigation"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "screenshots": [
+    { "src": "docs/screenshot-desktop.jpg", "sizes": "1440x900", "type": "image/jpeg", "form_factor": "wide", "label": "桌面版導覽畫面" },
+    { "src": "docs/screenshot-mobile.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "手機版導覽畫面" }
+  ]
+}

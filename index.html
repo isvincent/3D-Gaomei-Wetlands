@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>高美濕地 3D 導覽</title>
+<meta name="description" content="以 3D 場景與台灣中文語音，導覽台中高美濕地：木棧道、高美燈塔、風車、生態、必拍亮點、交通方式與入園規範。">
+<meta name="theme-color" content="#12343b">
+<meta property="og:title" content="高美濕地 3D 導覽">
+<meta property="og:description" content="走進會漲潮、會日落的 3D 高美濕地，14 站語音導覽。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="docs/screenshot-desktop.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="高美濕地">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<script src="vendor/gsap/gsap.min.js" defer></script>
+<script type="module" onerror="document.getElementById('boot-msg').innerHTML='部分檔案沒有載入成功，請確認網路後<a href=&quot;&quot;>重新整理</a>。'" src="js/main.js"></script>
+</head>
+<body data-mode="orbit">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.4-5.3M5 4v4.2h4.2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9V4h5M21 9V4h-5M3 15v5h5M21 15v5h-5"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.6" r="1.9"/><path d="M12.6 8.4l-1.4 5.4 3 2.4 1 5M11.2 13.8L9 21M12.6 8.4L8.4 10.4l-.8 3M12.6 8.4l2.6 3 2.8.8"/></symbol>
+    <symbol id="i-scope" viewBox="0 0 24 24"><circle cx="6.5" cy="15.5" r="4"/><circle cx="17.5" cy="15.5" r="4"/><path d="M10.5 14.5q1.500-1.200 3 0M4 12.400L6.500 6h2.800v6.500M20 12.400L17.500 6h-2.800v6.500"/></symbol>
+    <symbol id="i-zone" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 16.800l9 5 9-5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 10V4h6M20 14v6h-6M4 4l6.500 6.500M20 20l-6.500-6.500"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="stage" aria-label="高美濕地 3D 場景，可拖曳旋轉、滾輪縮放"></canvas>
+<div id="pins" aria-hidden="true"></div>
+<div id="mask" aria-hidden="true"></div>
+<div id="bubble" hidden><b></b><p></p></div>
+<div id="tip" hidden></div>
+
+<header id="top">
+  <button class="brand" id="brand" type="button" title="回到全景"><img src="icons/icon.svg" alt="" width="34" height="34"><span>高美濕地 3D 導覽</span></button>
+  <nav id="nav" aria-label="旅遊資訊">
+    <button type="button" data-panel="photo">必拍亮點</button>
+    <button type="button" data-panel="map">週邊地圖</button>
+    <button type="button" data-panel="go">交通方式</button>
+    <button type="button" data-panel="rule">入園規範</button>
+    <button type="button" data-panel="dash">儀表板</button>
+    <button type="button" data-panel="set" class="ico" aria-label="設定" title="設定"><svg><use href="#i-gear"/></svg></button>
+  </nav>
+</header>
+
+<div id="tools" role="toolbar" aria-label="場景工具">
+  <button type="button" id="t-home"><svg><use href="#i-home"/></svg><span>回到全景</span></button>
+  <button type="button" id="t-walk" aria-pressed="false"><svg><use href="#i-walk"/></svg><span>步行</span></button>
+  <button type="button" id="t-scope" aria-pressed="false"><svg><use href="#i-scope"/></svg><span>望遠鏡</span></button>
+  <button type="button" id="t-zone" aria-pressed="false"><svg><use href="#i-zone"/></svg><span>分區</span></button>
+  <button type="button" id="t-tag" aria-pressed="true"><svg><use href="#i-tag"/></svg><span>站點</span></button>
+  <button type="button" id="t-sound" aria-pressed="true"><svg><use href="#i-sound"/></svg><span>聲音</span></button>
+  <button type="button" id="t-full"><svg><use href="#i-full"/></svg><span>全螢幕</span></button>
+</div>
+
+<div id="pad" aria-label="步行控制">
+  <button type="button" id="p-f" aria-label="往前走"><svg><use href="#i-up"/></svg></button>
+  <button type="button" id="p-b" aria-label="往後走"><svg><use href="#i-down"/></svg></button>
+  <button type="button" id="p-x">離開</button>
+</div>
+
+<section id="guide" aria-label="導覽">
+  <div class="g-head">
+    <div><p id="g-count"></p><h2 id="g-name"></h2><p id="g-sub"></p></div>
+    <button type="button" id="g-more" class="ico" aria-expanded="false" aria-label="展開完整內容"><svg><use href="#i-up"/></svg></button>
+  </div>
+  <p id="g-line" aria-live="polite"></p>
+  <div id="g-body">
+    <div id="g-text"></div>
+    <dl id="g-facts"></dl>
+    <p id="g-tip"></p>
+  </div>
+  <div class="g-ctl">
+    <button type="button" id="g-prev" class="ico" aria-label="上一站"><svg><use href="#i-prev"/></svg></button>
+    <button type="button" id="g-play"><svg><use href="#i-play"/></svg><span>播放語音</span></button>
+    <button type="button" id="g-next" class="ico" aria-label="下一站"><svg><use href="#i-next"/></svg></button>
+    <button type="button" id="g-replay" class="ico" aria-label="從頭播放這一站"><svg><use href="#i-replay"/></svg></button>
+    <label class="sw"><input type="checkbox" id="g-auto"><i></i><span>自動換站</span></label>
+  </div>
+</section>
+
+<ol id="rail" aria-label="導覽站點"></ol>
+
+<aside id="info" hidden aria-live="polite"><button type="button" class="ico" id="info-x" aria-label="關閉"><svg><use href="#i-x"/></svg></button><h3></h3><p class="s"></p><p class="t"></p></aside>
+
+<aside id="panel" hidden aria-labelledby="panel-t">
+  <header><h2 id="panel-t"></h2><button type="button" class="ico" id="panel-x" aria-label="關閉"><svg><use href="#i-x"/></svg></button></header>
+  <div id="panel-b"></div>
+</aside>
+
+<dialog id="screen"><header><h2></h2><button type="button" class="ico" aria-label="關閉"><svg><use href="#i-x"/></svg></button></header><div></div></dialog>
+<div id="toast" role="status"></div>
+
+<main id="intro">
+  <div class="card">
+    <img src="icons/icon.svg" alt="" width="60" height="60">
+    <h1>高美濕地</h1>
+    <p class="lead">走進會漲潮、會日落的 3D 濕地。從遊客中心、燈塔到木棧道盡頭，14 站台灣中文語音導覽，全程約 15 分鐘。</p>
+    <div id="boot"><div><i id="boot-bar"></i></div><p id="boot-msg">載入 3D 引擎⋯</p></div>
+    <div id="enter">
+      <button type="button" id="go-tour"><svg><use href="#i-play"/></svg>開始語音導覽</button>
+      <button type="button" id="go-free">自由探索</button>
+    </div>
+    <p class="note">場景距離經過濃縮，非實際比例。開放時間、票價與班次以官方當日公告為準。</p>
+  </div>
+</main>
+<noscript><p style="position:fixed;inset:0;z-index:99;background:#fff;color:#12343b;padding:40px;font-size:18px">這個網站需要 JavaScript 才能顯示 3D 場景。高美濕地遊客服務中心：臺中市清水區美堤街 8 號，電話 04-2611-1566。木棧道最早 8:00 開放，滿潮前後與日落後關閉。</p></noscript>
+</body>
+</html>
