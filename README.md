@@ -2,6 +2,8 @@
 
 用瀏覽器走進台中高美濕地。網站以即時 3D 場景介紹濕地與週邊景點、必拍亮點、交通方式與入園規範，並提供 14 站台灣中文語音導覽。
 
+**[開啟網站](https://isvincent.github.io/3D-Gaomei-Wetlands/)**
+
 ![桌面版畫面](docs/screenshot-desktop.jpg)
 
 純靜態網站，不需要建置、不需要 API 金鑰，上傳 GitHub 後開啟 Pages 就能使用。
@@ -39,11 +41,11 @@
 
 ### 方法一：網頁上傳（不需要安裝 Git）
 
-1. 到 <https://github.com/new> 建立新的 Public 儲存庫，例如 `gaomei-wetland-3d`。
+1. 到 <https://github.com/new> 建立新的 Public 儲存庫，例如 `3D-Gaomei-Wetlands`。
 2. 在儲存庫頁面選 **Add file › Upload files**。
 3. 把本資料夾**裡面的全部內容**拖進去，按 **Commit changes**。`index.html` 必須在儲存庫的最上層。
 4. 到 **Settings › Pages**，Source 選 **Deploy from a branch**，Branch 選 `main` 與 `/(root)`，按 **Save**。
-5. 等候一兩分鐘，網址會是 `https://你的帳號.github.io/gaomei-wetland-3d/`。
+5. 等候一兩分鐘，網址會是 `https://你的帳號.github.io/3D-Gaomei-Wetlands/`。
 
 以 `.` 開頭的檔案（`.nojekyll`、`.gitignore`、`.github`）若沒有上傳成功，網站仍可用上述方式運作。
 
@@ -54,7 +56,7 @@ git init
 git add .
 git commit -m "高美濕地 3D 導覽"
 git branch -M main
-git remote add origin https://github.com/你的帳號/gaomei-wetland-3d.git
+git remote add origin https://github.com/你的帳號/3D-Gaomei-Wetlands.git
 git push -u origin main
 ```
 
@@ -73,7 +75,7 @@ python -m http.server 8123
 ## 檔案架構
 
 ```text
-gaomei-wetland-3d/
+3D-Gaomei-Wetlands/
 ├─ index.html              首頁
 ├─ 404.html                找不到頁面時顯示
 ├─ manifest.webmanifest    PWA 設定
@@ -159,7 +161,7 @@ Babylon.js 與 CesiumJS 的功能分別和 Three.js、MapLibre 重疊。為了�
 
 - 導覽稿、景點與規範都在 `js/data.js`，直接修改文字即可。
 - 修改後請把 `sw.js` 的 `VERSION` 加 1，回訪者才會盡快取得新版。
-- 分享到社群時若縮圖沒有出現，請把 `index.html` 的 `og:image` 改成完整網址。
+- 若改用其他網址發布，請一併修改 `index.html` 的 `og:image`，社群分享縮圖才會正確。
 
 ## 隱私
 
